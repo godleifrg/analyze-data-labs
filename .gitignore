@@ -1,0 +1,13 @@
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.pyc
+lab5/**
+!lab5/README.md
+lab6/data/large.csv
+lab7/data/clean.csv
+**/*.sqlite
+**/*.sqlite-journal
+**/spark-warehouse/
+**/derby.log
+**/metastore_db/
+**/artifacts/
