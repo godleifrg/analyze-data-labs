@@ -1,0 +1,81 @@
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- HashAggregate (12)
+   +- Exchange (11)
+      +- HashAggregate (10)
+         +- Project (9)
+            +- BroadcastHashJoin Inner BuildRight (8)
+               :- Filter (4)
+               :  +- InMemoryTableScan (1)
+               :        +- InMemoryRelation (2)
+               :              +- Scan csv  (3)
+               +- BroadcastExchange (7)
+                  +- Filter (6)
+                     +- Scan csv  (5)
+
+
+(1) InMemoryTableScan
+Output [3]: [weathersit#3193, temp#3195, cnt#3196]
+Arguments: [weathersit#3193, temp#3195, cnt#3196], [isnotnull(cnt#3196), (cnt#3196 > 4000), isnotnull(weathersit#3193)]
+
+(2) InMemoryRelation
+Arguments: [instant#3192, weathersit#3193, workingday#3194, temp#3195, cnt#3196, casual#3197, registered#3198], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@3e8b9d0d,StorageLevel(disk, memory, deserialized, 1 replicas),FileScan csv [instant#3192,weathersit#3193,workingday#3194,temp#3195,cnt#3196,casual#3197,registered#3198] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/D:/ssau/analyze_data/labs_4_7/lab6/data/large.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<instant:int,weathersit:int,workingday:int,temp:double,cnt:int,casual:int,registered:int>
+,None)
+
+(3) Scan csv 
+Output [7]: [instant#3192, weathersit#3193, workingday#3194, temp#3195, cnt#3196, casual#3197, registered#3198]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/ssau/analyze_data/labs_4_7/lab6/data/large.csv]
+ReadSchema: struct<instant:int,weathersit:int,workingday:int,temp:double,cnt:int,casual:int,registered:int>
+
+(4) Filter
+Input [3]: [weathersit#3193, temp#3195, cnt#3196]
+Condition : ((isnotnull(cnt#3196) AND (cnt#3196 > 4000)) AND isnotnull(weathersit#3193))
+
+(5) Scan csv 
+Output [2]: [weathersit#369, weather_name#370]
+Batched: false
+Location: InMemoryFileIndex [file:/D:/ssau/analyze_data/labs_4_7/lab6/data/weather.csv]
+PushedFilters: [IsNotNull(weathersit)]
+ReadSchema: struct<weathersit:int,weather_name:string>
+
+(6) Filter
+Input [2]: [weathersit#369, weather_name#370]
+Condition : isnotnull(weathersit#369)
+
+(7) BroadcastExchange
+Input [2]: [weathersit#369, weather_name#370]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=2988]
+
+(8) BroadcastHashJoin
+Left keys [1]: [weathersit#3193]
+Right keys [1]: [weathersit#369]
+Join type: Inner
+Join condition: None
+
+(9) Project
+Output [3]: [temp#3195, cnt#3196, weather_name#370]
+Input [5]: [weathersit#3193, temp#3195, cnt#3196, weathersit#369, weather_name#370]
+
+(10) HashAggregate
+Input [3]: [temp#3195, cnt#3196, weather_name#370]
+Keys [1]: [weather_name#370]
+Functions [2]: [partial_sum(cnt#3196), partial_avg(temp#3195)]
+Aggregate Attributes [3]: [sum#8515L, sum#8516, count#8517L]
+Results [4]: [weather_name#370, sum#8518L, sum#8519, count#8520L]
+
+(11) Exchange
+Input [4]: [weather_name#370, sum#8518L, sum#8519, count#8520L]
+Arguments: hashpartitioning(weather_name#370, 8), ENSURE_REQUIREMENTS, [plan_id=2993]
+
+(12) HashAggregate
+Input [4]: [weather_name#370, sum#8518L, sum#8519, count#8520L]
+Keys [1]: [weather_name#370]
+Functions [2]: [sum(cnt#3196), avg(temp#3195)]
+Aggregate Attributes [2]: [sum(cnt#3196)#8403L, avg(temp#3195)#8405]
+Results [3]: [weather_name#370, sum(cnt#3196)#8403L AS rentals#8404L, avg(temp#3195)#8405 AS temp#8406]
+
+(13) AdaptiveSparkPlan
+Output [3]: [weather_name#370, rentals#8404L, temp#8406]
+Arguments: isFinalPlan=false
+

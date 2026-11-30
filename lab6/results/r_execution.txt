@@ -1,0 +1,12 @@
+[1] "R version 4.6.2 (2026-10-29 ucrt)"
+[1] '1.2.1'
+[1] 728
+'data.frame':	728 obs. of  2 variables:
+ $ weathersit: int  2 2 1 1 1 1 2 2 1 1 ...
+ $ cnt       : int  985 801 1349 1562 1600 1606 1510 959 822 1321 ...
+# A tibble: 3 x 4
+  weathersit     n mean_value max_value
+       <int> <int>      <dbl>     <int>
+1          1   461      4891.      8714
+2          2   246      4048.      8362
+3          3    21      1803.      4639

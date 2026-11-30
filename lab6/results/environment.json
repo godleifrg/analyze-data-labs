@@ -1,0 +1,9 @@
+{
+  "OS": "Windows-10-10.0.19045-SP0",
+  "CPU": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "logical_cores": 12,
+  "RAM_GB": 15.4,
+  "Spark": "3.5.7",
+  "Python": "3.12.2",
+  "startup_seconds": 3.8360223999479786
+}
