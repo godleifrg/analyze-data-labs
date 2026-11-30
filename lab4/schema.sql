@@ -1,0 +1,4 @@
+CREATE TABLE seasons (season_id INTEGER PRIMARY KEY, season_name TEXT NOT NULL UNIQUE);
+CREATE TABLE weather (weather_id INTEGER PRIMARY KEY, weather_name TEXT NOT NULL);
+CREATE TABLE calendar (date_key TEXT PRIMARY KEY, year INTEGER NOT NULL, month INTEGER NOT NULL, weekday INTEGER NOT NULL, workingday INTEGER NOT NULL);
+CREATE TABLE rentals (instant INTEGER PRIMARY KEY, date_key TEXT NOT NULL UNIQUE REFERENCES calendar(date_key), season_id INTEGER NOT NULL REFERENCES seasons(season_id), weather_id INTEGER NOT NULL REFERENCES weather(weather_id), temp REAL, humidity REAL, windspeed REAL, casual INTEGER NOT NULL CHECK(casual>=0), registered INTEGER NOT NULL CHECK(registered>=0), cnt INTEGER NOT NULL CHECK(cnt=casual+registered));

@@ -11,3 +11,5 @@ lab7/data/clean.csv
 **/derby.log
 **/metastore_db/
 **/artifacts/
+.dvc-store/
+.venv/
